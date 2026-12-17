@@ -1,0 +1,3 @@
+import jwt from 'jsonwebtoken'; import User from '../models/User.js';
+export const protect = async (req, res, next) => { try { const token = req.headers.authorization?.split(' ')[1]; if (!token) throw new Error(); const { id } = jwt.verify(token, process.env.JWT_SECRET); const user = await User.findById(id); if (!user || user.isBanned) return res.status(401).json({ success:false, message:'Account unavailable' }); req.user=user; next(); } catch { res.status(401).json({ success:false, message:'Authentication required' }); } };
+export const adminOnly = (req,res,next) => req.user?.role === 'ADMIN' ? next() : res.status(403).json({ success:false,message:'Admin access required' });

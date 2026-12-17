@@ -1,0 +1,1 @@
+export const ok=(res,data={},message='Success',status=200)=>res.status(status).json({success:true,data,message});export const fail=(message,status=400)=>Object.assign(new Error(message),{statusCode:status});

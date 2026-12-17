@@ -1,0 +1,269 @@
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --deep: #edf5fb;
+  --muted: #c1ceda;
+  --teal: #66e0d0;
+}
+
+body {
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .brand,
+[data-theme="dark"] .auth-brand,
+[data-theme="dark"] header nav a,
+[data-theme="dark"] .icon,
+[data-theme="dark"] .mobile {
+  color: var(--text);
+}
+
+[data-theme="dark"] .button.outline,
+[data-theme="dark"] .button.ghost,
+[data-theme="dark"] .text-link {
+  color: #b8d7ff;
+  border-color: #8dbbfa;
+}
+
+[data-theme="dark"] .button.outline:hover,
+[data-theme="dark"] .button.ghost:hover {
+  background: #183957;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  color: #f2f7fb;
+  background-color: #0b1d2c;
+  border-color: #476176;
+}
+
+[data-theme="dark"] select option {
+  color: #f2f7fb;
+  background: #102436;
+}
+
+[data-theme="dark"] .edit-profile-form,
+[data-theme="dark"] .reviews,
+[data-theme="dark"] .learning-info,
+[data-theme="dark"] .person,
+[data-theme="dark"] .skill-card,
+[data-theme="dark"] .contact-form,
+[data-theme="dark"] .contact-intro,
+[data-theme="dark"] .learn-steps article {
+  color: var(--text);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .error {
+  color: #ffaaa8;
+}
+
+[data-theme="dark"] .success {
+  color: #8ce2aa;
+}
+
+.availability-fields {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.field-caption {
+  font-weight: 700;
+}
+
+.day-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.time-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.day-option {
+  display: flex !important;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem !important;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.day-option:has(input:checked) {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.day-option input {
+  width: 1.05rem;
+  height: 1.05rem;
+  min-height: auto;
+  margin: 0;
+  accent-color: var(--teal);
+  flex: 0 0 auto;
+}
+
+.time-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.contact-intro,
+.contact-form {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.contact-intro h2 {
+  margin-bottom: 0.5rem;
+}
+
+.support-options {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.25rem 0;
+}
+
+.support-options div {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.support-options span,
+.contact-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.learn-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.learn-steps article {
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.learn-steps article > span {
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.learn-steps h2 {
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.learn-steps p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .contact-layout,
+  .learn-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .day-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .day-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .time-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edit-profile-form {
+    padding: 1rem;
+  }
+}
