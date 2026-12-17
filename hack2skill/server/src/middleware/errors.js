@@ -1,1 +1,0 @@
-export const notFound=(req,res)=>res.status(404).json({success:false,message:'Route not found'});export const errorHandler=(err,req,res,next)=>{console.error(err);res.status(err.code===11000?409:err.statusCode||500).json({success:false,message:err.code===11000?'That record already exists':err.message||'Server error',errors:[]});};

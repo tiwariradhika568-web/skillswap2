@@ -1,2 +1,0 @@
-import mongoose from 'mongoose';
-const schema=new mongoose.Schema({request:{type:mongoose.Schema.Types.ObjectId,ref:'SwapRequest',required:true},fromUser:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},toUser:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},rating:{type:Number,required:true,min:1,max:5},review:{type:String,trim:true,maxlength:1000,default:''}},{timestamps:true});schema.index({request:1,fromUser:1},{unique:true});export default mongoose.model('Rating',schema);
